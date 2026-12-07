@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="Freshly made bagels, assembled just the way you like them at Les Bagels de Julie in Gjilan.">
+  <title>Les Bagels de Julie | Fresh bagels, your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Les Bagels de Julie, home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">Les Bagels <span>de Julie</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#customise">Build your bagel</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Visit us</a>
+      </nav>
+      <a class="header-basket" href="#basket" aria-label="Go to your basket">
+        Basket <span id="header-basket-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-pad" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A little bakery in Gjilan</p>
+          <h1>Good mornings<br>start <em>with a bagel.</em></h1>
+          <p class="hero-intro">Baked here, filled to order, and made to be enjoyed at your own pace. Choose a favourite or build one from the first layer.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#customise">Build your bagel <span aria-hidden="true">→</span></a>
+            <a class="quiet-link" href="#menu">See the menu <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-note">Made fresh each morning · Eat in or collect</p>
+        </div>
+        <figure class="hero-visual" role="img" aria-label="Illustration of a freshly filled sesame bagel with cream cheese, tomato and rocket">
+          <div class="hero-sun" aria-hidden="true"></div>
+          <div class="hero-plate" aria-hidden="true"></div>
+          <div class="hero-bagel" aria-hidden="true">
+            <div class="hero-bagel-bottom"></div>
+            <div class="hero-filling hero-filling-one"></div>
+            <div class="hero-filling hero-filling-two"></div>
+            <div class="hero-bagel-top">
+              <i class="hero-seed seed-a"></i><i class="hero-seed seed-b"></i>
+              <i class="hero-seed seed-c"></i><i class="hero-seed seed-d"></i>
+              <i class="hero-seed seed-e"></i><i class="hero-seed seed-f"></i>
+              <i class="hero-seed seed-g"></i><i class="hero-seed seed-h"></i>
+            </div>
+          </div>
+          <span class="hero-stamp" aria-hidden="true">Fait<br>du jour</span>
+          <figcaption>Illustrated fresh from the oven</figcaption>
+        </figure>
+      </div>
+      <div class="hero-edge-note" aria-hidden="true">GJILAN · EST. 2024</div>
+    </section>
+
+    <!-- The customiser is the main interaction; the bagel drawing is built from CSS layers. -->
+    <section class="customiser section-pad" id="customise">
+      <div class="container">
+        <div class="section-heading customiser-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Made your way</p>
+            <h2>Build your <em>bagel.</em></h2>
+          </div>
+          <p>Start with the bread, then add only what you fancy. Your price updates as you go.</p>
+        </div>
+
+        <div class="step-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h3>Choose your bagel</h3>
+            <p>Every good combination starts with a good base.</p>
+          </div>
+        </div>
+        <div class="base-options" id="base-options" role="group" aria-label="Choose a bagel base">
+          <button class="base-option" type="button" data-base="plain" aria-pressed="false">
+            <span class="mini-bagel mini-plain" aria-hidden="true"></span>
+            <span class="base-option-copy"><strong>Plain</strong><small>€2.00</small></span>
+          </button>
+          <button class="base-option" type="button" data-base="sesame" aria-pressed="false">
+            <span class="mini-bagel mini-sesame" aria-hidden="true"></span>
+            <span class="base-option-copy"><strong>Sesame</strong><small>€2.30</small></span>
+          </button>
+          <button class="base-option" type="button" data-base="poppy" aria-pressed="false">
+            <span class="mini-bagel mini-poppy" aria-hidden="true"></span>
+            <span class="base-option-copy"><strong>Poppy Seed</strong><small>€2.30</small></span>
+          </button>
+          <button class="base-option" type="button" data-base="whole-wheat" aria-pressed="false">
+            <span class="mini-bagel mini-wheat" aria-hidden="true"></span>
+            <span class="base-option-copy"><strong>Whole Wheat</strong><small>€2.50</small></span>
+          </button>
+          <button class="base-option" type="button" data-base="everything" aria-pressed="false">
+            <span class="mini-bagel mini-everything" aria-hidden="true"></span>
+            <span class="base-option-copy"><strong>Everything</strong><small>€2.70</small></span>
+          </button>
+        </div>
+
+        <div class="builder-workspace">
+          <section class="bagel-preview" aria-labelledby="preview-title">
+            <div class="preview-topline">
+              <span class="step-number">02</span>
+              <h3 id="preview-title">Your bagel, taking shape</h3>
+            </div>
+            <p class="preview-message" id="preview-message" aria-live="polite">Choose a base to get started.</p>
+            <div class="bagel-stage">
+              <div class="bagel-plate" aria-hidden="true"></div>
+              <div class="bagel-illustration" id="bagel-illustration" aria-hidden="true">
+                <div class="bagel-half bagel-bottom"></div>
+                <div class="filling-stack" id="filling-stack"></div>
+                <div class="bagel-half bagel-top">
+                  <i class="bagel-seed seed-1"></i><i class="bagel-seed seed-2"></i>
+                  <i class="bagel-seed seed-3"></i><i class="bagel-seed seed-4"></i>
+                  <i class="bagel-seed seed-5"></i><i class="bagel-seed seed-6"></i>
+                  <i class="bagel-seed seed-7"></i><i class="bagel-seed seed-8"></i>
+                  <i class="bagel-seed seed-9"></i><i class="bagel-seed seed-10"></i>
+                  <i class="bagel-seed seed-11"></i><i class="bagel-seed seed-12"></i>
+                </div>
+              </div>
+              <p class="stage-caption" id="stage-caption">Choose a base to begin</p>
+            </div>
+            <p class="preview-hint">The illustration updates as you add or remove a filling.</p>
+          </section>
+
+          <section class="ingredient-panel" aria-labelledby="ingredient-title">
+            <div class="preview-topline ingredient-title">
+              <span class="step-number">03</span>
+              <h3 id="ingredient-title">Now choose your fillings</h3>
+            </div>
+            <p class="ingredient-intro" id="ingredient-intro">Pick as many as you like. Tap again to remove.</p>
+            <div class="ingredient-groups" id="ingredient-groups" aria-describedby="ingredient-intro"></div>
+          </section>
+
+          <!-- Sticky desktop summary; it moves below the builder on smaller screens. -->
+          <aside class="order-summary" id="basket" aria-labelledby="summary-title">
+            <div class="summary-heading">
+              <div>
+                <p class="eyebrow">Your order</p>
+                <h3 id="summary-title">A little something</h3>
+              </div>
+              <span class="basket-count" id="bagel-count" aria-live="polite">0 bagels</span>
+            </div>
+
+            <div class="current-order">
+              <p class="summary-label">This bagel</p>
+              <div class="summary-lines" id="current-items">
+                <p class="empty-note">Choose a base to see your bagel here.</p>
+              </div>
+              <div class="summary-total">
+                <span>Bagel total</span>
+                <strong id="current-total">€0.00</strong>
+              </div>
+              <button class="button button-dark add-button" id="add-to-basket" type="button" disabled>Add to basket <span aria-hidden="true">→</span></button>
+              <p class="builder-status" id="builder-status" role="status" aria-live="polite" tabindex="-1"></p>
+              <button class="text-button build-another" id="build-another" type="button" hidden>Build another bagel <span aria-hidden="true">↻</span></button>
+            </div>
+
+            <div class="basket-order">
+              <div class="basket-subheading">
+                <h4>In your basket</h4>
+                <span id="basket-item-count">0 items</span>
+              </div>
+              <div class="basket-list" id="basket-list" tabindex="-1">
+                <p class="empty-note">Your basket is waiting.</p>
+              </div>
+              <div class="summary-total basket-total">
+                <span>Basket total</span>
+                <strong id="basket-total">€0.00</strong>
+              </div>
+            </div>
+
+            <fieldset class="order-options" id="order-options" hidden>
+              <legend>Where would you like to enjoy it?</legend>
+              <label class="order-choice">
+                <input type="radio" name="order-type" value="pickup" checked>
+                <span>Pick up / Collect</span>
+              </label>
+              <label class="order-choice">
+                <input type="radio" name="order-type" value="eat-in">
+                <span>Eat in the restaurant</span>
+              </label>
+              <p class="order-message" id="order-message" aria-live="polite">Ready for collection in approximately 15–20 minutes.</p>
+              <p class="demo-note">Ordering is a front-end demonstration; no order is sent.</p>
+            </fieldset>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu section-pad" id="menu">
+      <div class="container">
+        <div class="section-heading menu-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A few house favourites</p>
+            <h2>On the <em>menu.</em></h2>
+          </div>
+          <p>Short list, fresh ingredients. Everything is prepared when you order.</p>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <span class="menu-number">01</span>
+            <div><h3>Julie’s Classic</h3><p>Plain bagel, whipped cream cheese, cucumber, dill and cracked pepper.</p></div>
+            <span class="menu-price">€6.80</span>
+          </article>
+          <article class="menu-row">
+            <span class="menu-number">02</span>
+            <div><h3>Le Nordique</h3><p>Sesame bagel, smoked salmon, herb cream cheese, red onion and rocket.</p></div>
+            <span class="menu-price">€8.50</span>
+          </article>
+          <article class="menu-row">
+            <span class="menu-number">03</span>
+            <div><h3>L’Avocat</h3><p>Whole wheat bagel, avocado, tomato, mozzarella and a little lemon.</p></div>
+            <span class="menu-price">€7.20</span>
+          </article>
+          <article class="menu-row">
+            <span class="menu-number">04</span>
+            <div><h3>Le Poulet Dijon</h3><p>Everything bagel, grilled chicken, cheddar, tomato and a light Dijon spread.</p></div>
+            <span class="menu-price">€7.90</span>
+          </article>
+        </div>
+        <p class="menu-note">Signature combinations are examples. Ask us about today’s fillings and allergens.</p>
+      </div>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="container story-grid">
+        <div class="story-label">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A small place, made with care</p>
+          <h2>Bonjour,<br><em>we’re Julie.</em></h2>
+          <span class="story-mark" aria-hidden="true">J.</span>
+        </div>
+        <div class="story-copy">
+          <p class="story-lead">Les Bagels de Julie began with a simple thought: lunch should feel like a small pause in a busy day.</p>
+          <p>We bake our bagels in the morning, prepare the fillings in small batches and make each order when it’s chosen. The menu takes a little inspiration from a neighbourhood café in France, with local produce and familiar flavours from here in Gjilan.</p>
+          <p>Come in for a quick collect, stay at a table, or make something entirely your own at the counter.</p>
+          <a class="quiet-link" href="#visit">Come say bonjour <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works section-pad" aria-labelledby="how-title">
+      <div class="container">
+        <div class="how-heading">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Made simple</p>
+          <h2 id="how-title">Four steps to <em>lunch.</em></h2>
+        </div>
+        <ol class="steps-list">
+          <li><span>01</span><h3>Choose your bagel</h3><p>Pick a freshly baked base.</p></li>
+          <li><span>02</span><h3>Add your fillings</h3><p>Make it familiar or try a new mix.</p></li>
+          <li><span>03</span><h3>Collect or eat in</h3><p>Choose how you’ll enjoy it.</p></li>
+          <li><span>04</span><h3>Take your time</h3><p>Good food, no hurry.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="visit section-pad" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Find us in town</p>
+          <h2>Fresh from the oven,<br><em>just around the corner.</em></h2>
+          <p class="visit-intro">A few tables inside, a counter for collection and something warm waiting in the oven.</p>
+          <dl class="visit-details">
+            <div><dt>Address</dt><dd>Rruga e Prishtinës 18, Gjilan, Kosovo</dd></div>
+            <div><dt>Opening hours</dt><dd>Monday–Saturday, 08:00–18:00<br>Sunday, 08:00–14:00</dd></div>
+            <div><dt>Call</dt><dd><a href="tel:+38344260708">+383 44 260 708</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:bonjour@lesbagelsdejulie.example">bonjour@lesbagelsdejulie.example</a></dd></div>
+          </dl>
+        </div>
+        <div class="visit-visual">
+          <div class="map-placeholder" role="img" aria-label="Map placeholder showing Les Bagels de Julie near the centre of Gjilan, Kosovo">
+            <span class="map-road road-one" aria-hidden="true"></span>
+            <span class="map-road road-two" aria-hidden="true"></span>
+            <span class="map-road road-three" aria-hidden="true"></span>
+            <span class="map-block block-one" aria-hidden="true"></span>
+            <span class="map-block block-two" aria-hidden="true"></span>
+            <span class="map-pin" aria-hidden="true"></span>
+            <span class="map-caption"><strong>Les Bagels de Julie</strong><small>Gjilan · Map placeholder</small></span>
+          </div>
+          <p class="map-note">Illustrative location only. No live map or ordering service is connected.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#home" aria-label="Les Bagels de Julie, back to top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">Les Bagels <span>de Julie</span></span>
+      </a>
+      <p>Freshly made in Gjilan.<br>À bientôt.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#customise">Build a bagel</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Visit us</a>
+      </nav>
+      <div class="social-links">
+        <a href="#visit" aria-label="Instagram placeholder">Instagram ↗</a>
+        <a href="#visit" aria-label="Facebook placeholder">Facebook ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="copyright-year"></span> Les Bagels de Julie</span>
+      <span>Made fresh, made your way.</span>
+    </div>
+  </footer>
+</body>
+</html>
