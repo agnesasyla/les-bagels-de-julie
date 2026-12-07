@@ -221,6 +221,8 @@ h1 em, h2 em { color: var(--tomato); font-family: var(--serif); font-weight: 400
 .menu-row h3 { margin: 0 0 4px; font-size: 16px; letter-spacing: -.025em; }
 .menu-row p { max-width: 670px; margin: 0; color: var(--muted); font-size: 12px; }
 .menu-price { justify-self: end; font-family: var(--serif); font-size: 19px; }
+.menu-customise { margin-top: 9px; padding: 0; border: 0; background: transparent; color: var(--tomato-dark); font-size: 10px; font-weight: 700; cursor: pointer; }
+.menu-customise:hover { text-decoration: underline; text-underline-offset: 3px; }
 .menu-note { margin: 15px 0 0; color: var(--muted); font-size: 10px; }
 
 .story { background: #e9e1d3; }

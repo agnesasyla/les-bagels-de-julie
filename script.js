@@ -7,6 +7,13 @@ const bagelBases = [
   { id: "everything", name: "Everything Bagel", price: 270, seedClass: "seed-everything" }
 ];
 
+const signatureBagels = {
+  classic: { baseId: "plain", ingredientIds: ["cream-cheese", "cucumber"] },
+  nordique: { baseId: "sesame", ingredientIds: ["herb-cream-cheese", "smoked-salmon", "red-onion", "rocket"] },
+  avocat: { baseId: "whole-wheat", ingredientIds: ["avocado", "tomato", "mozzarella"] },
+  poulet: { baseId: "everything", ingredientIds: ["grilled-chicken", "cheddar", "tomato"] }
+};
+
 const ingredientGroups = [
   {
     name: "Spreads",
@@ -155,7 +162,7 @@ function renderBaseOptions() {
   });
 }
 
-// A selected ingredient gets its own visible strip in the bagel illustration.
+// Each selected ingredient gets its own food-shaped layer in the bagel illustration.
 function renderBagelIllustration() {
   const base = getSelectedBase();
   bagelIllustration.classList.toggle("is-open", Boolean(base));
@@ -314,6 +321,21 @@ function selectBase(baseId) {
   renderAll();
 }
 
+function startFromSignature(presetId) {
+  const preset = signatureBagels[presetId];
+  if (!Object.prototype.hasOwnProperty.call(signatureBagels, presetId)) {
+    throw new Error(`Unknown signature bagel preset: ${presetId}`);
+  }
+
+  state.baseId = preset.baseId;
+  state.ingredientIds = new Set(preset.ingredientIds);
+  state.currentBagelAdded = false;
+  builderStatus.textContent = "";
+  renderAll();
+  document.querySelector("#customise").scrollIntoView({ behavior: "smooth", block: "start" });
+  baseOptions.querySelector(`[data-base="${preset.baseId}"]`).focus();
+}
+
 // Ingredient clicks toggle selection, price, summary rows and the matching food layer together.
 function toggleIngredient(ingredientId) {
   if (!state.baseId) return;
@@ -387,6 +409,11 @@ function updateOrderMessage() {
 baseOptions.addEventListener("click", (event) => {
   const button = event.target.closest("[data-base]");
   if (button) selectBase(button.dataset.base);
+});
+
+document.querySelector(".menu-list").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-preset]");
+  if (button) startFromSignature(button.dataset.preset);
 });
 
 addToBasketButton.addEventListener("click", addCurrentBagelToBasket);
