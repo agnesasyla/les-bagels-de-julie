@@ -29,10 +29,19 @@ Selecting “Add to basket” stores a snapshot of the custom bagel in the page�
 ## Project files
 
 ```text
-index.html   Page content and semantic structure
-style.css    Visual design, illustrations, animations, and responsive layout
-script.js    Customiser, price calculation, basket, and navigation interactions
-README.md    Project documentation
+index.html                     Page content and semantic structure
+style.css                      Visual design, illustrations, and responsive layout
+script.js                      Customiser, pricing, basket, and navigation interactions
+assets/bagel-classic.svg       Original Julie’s Classic artwork
+assets/bagel-nordique.svg      Original Le Nordique artwork
+assets/bagel-avocat.svg        Original L’Avocat artwork
+assets/bagel-poulet.svg        Original Le Poulet Dijon artwork
+assets/photos/base-plain.jpg   Public-domain plain bagel photo
+assets/photos/base-sesame.jpg  Sesame bagel photo
+assets/photos/base-poppy.jpg   Poppy-seed bagel photo
+assets/photos/base-whole-wheat.jpg  Whole-wheat bagel photo
+assets/photos/base-everything.jpg  Everything bagels photo
+README.md                      Project documentation
 ```
 
 ## Run locally
