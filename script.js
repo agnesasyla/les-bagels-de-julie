@@ -1,55 +1,55 @@
 // Prices are stored as integer cents to keep every total accurate.
 const bagelBases = [
-  { id: "plain", name: "Plain Bagel", price: 200, seedClass: "" },
-  { id: "sesame", name: "Sesame Bagel", price: 230, seedClass: "seed-sesame" },
-  { id: "poppy", name: "Poppy Seed Bagel", price: 230, seedClass: "seed-poppy" },
-  { id: "whole-wheat", name: "Whole Wheat Bagel", price: 250, seedClass: "" },
-  { id: "everything", name: "Everything Bagel", price: 270, seedClass: "seed-everything" }
+  { id: "plain", name: "Plain Bagel", price: 200, photo: "assets/photos/open-bagel.png", imageAlt: "Plain bagel split open into two halves, ready for fillings", photoCaption: "Plain bagel · opened for fillings" },
+  { id: "sesame", name: "Sesame Bagel", price: 230, photo: "assets/photos/open-bagel-sesame.png", imageAlt: "Sesame bagel split open into two halves, ready for fillings", photoCaption: "Sesame bagel · opened for fillings" },
+  { id: "poppy", name: "Poppy Seed Bagel", price: 230, photo: "assets/photos/open-bagel-poppy.png", imageAlt: "Poppy seed bagel split open into two halves, ready for fillings", photoCaption: "Poppy seed bagel · opened for fillings" },
+  { id: "whole-wheat", name: "Whole Wheat Bagel", price: 250, photo: "assets/photos/open-bagel-whole-wheat.png", imageAlt: "Whole wheat bagel split open into two halves, ready for fillings", photoCaption: "Whole wheat bagel · opened for fillings" },
+  { id: "rainbow", name: "Rainbow Bagel", price: 290, photo: "assets/photos/open-bagel-rainbow.png", imageAlt: "Rainbow bagel split open into two halves, ready for fillings", photoCaption: "Rainbow bagel · opened for fillings" }
 ];
 
 const signatureBagels = {
   classic: { baseId: "plain", ingredientIds: ["cream-cheese", "cucumber"] },
   nordique: { baseId: "sesame", ingredientIds: ["herb-cream-cheese", "smoked-salmon", "red-onion", "rocket"] },
   avocat: { baseId: "whole-wheat", ingredientIds: ["avocado", "tomato", "mozzarella"] },
-  poulet: { baseId: "everything", ingredientIds: ["grilled-chicken", "cheddar", "tomato"] }
+  poulet: { baseId: "rainbow", ingredientIds: ["grilled-chicken", "cheddar", "tomato"] }
 };
 
 const ingredientGroups = [
   {
     name: "Spreads",
     items: [
-      { id: "cream-cheese", name: "Cream Cheese", price: 70, color: "#f2e8d8" },
-      { id: "herb-cream-cheese", name: "Herb Cream Cheese", price: 90, color: "#a6b27f" },
-      { id: "hummus", name: "Hummus", price: 80, color: "#c89b5c" },
-      { id: "butter", name: "Butter", price: 40, color: "#f0d47e" }
+      { id: "cream-cheese", name: "Cream Cheese", price: 70, color: "#f2e8d8", photo: "assets/photos/ingredient-cream-cheese.png", overlayPhoto: "assets/photos/ingredient-cream-cheese-cutout.png" },
+      { id: "herb-cream-cheese", name: "Herb Cream Cheese", price: 90, color: "#a6b27f", photo: "assets/photos/ingredient-herb-cream-cheese.png", overlayPhoto: "assets/photos/ingredient-herb-cream-cheese-cutout.png" },
+      { id: "hummus", name: "Hummus", price: 80, color: "#c89b5c", photo: "assets/photos/ingredient-hummus.png", overlayPhoto: "assets/photos/ingredient-hummus-cutout.png" },
+      { id: "butter", name: "Butter", price: 40, color: "#f0d47e", photo: "assets/photos/ingredient-butter.png", overlayPhoto: "assets/photos/ingredient-butter-cutout.png" }
     ]
   },
   {
     name: "Proteins",
     items: [
-      { id: "smoked-salmon", name: "Smoked Salmon", price: 250, color: "#d97c68" },
-      { id: "grilled-chicken", name: "Grilled Chicken", price: 220, color: "#c08a5d" },
-      { id: "turkey", name: "Turkey", price: 190, color: "#d5b18b" },
-      { id: "egg", name: "Egg", price: 120, color: "#f2e0ad" }
+      { id: "smoked-salmon", name: "Smoked Salmon", price: 250, color: "#d97c68", photo: "assets/photos/ingredient-smoked-salmon.png", overlayPhoto: "assets/photos/ingredient-smoked-salmon-cutout.png" },
+      { id: "grilled-chicken", name: "Grilled Chicken", price: 220, color: "#c08a5d", photo: "assets/photos/ingredient-grilled-chicken.png", overlayPhoto: "assets/photos/ingredient-grilled-chicken-cutout.png" },
+      { id: "turkey", name: "Turkey", price: 190, color: "#d5b18b", photo: "assets/photos/ingredient-turkey.png", overlayPhoto: "assets/photos/ingredient-turkey-cutout.png" },
+      { id: "egg", name: "Egg", price: 120, color: "#f2e0ad", photo: "assets/photos/ingredient-egg.png", overlayPhoto: "assets/photos/ingredient-egg-cutout.png" }
     ]
   },
   {
     name: "Vegetables",
     items: [
-      { id: "avocado", name: "Avocado", price: 150, color: "#88a661" },
-      { id: "tomato", name: "Tomato", price: 50, color: "#d46e56" },
-      { id: "cucumber", name: "Cucumber", price: 50, color: "#87b69b" },
-      { id: "red-onion", name: "Red Onion", price: 40, color: "#b97985" },
-      { id: "rocket", name: "Rocket Salad", price: 60, color: "#638653" }
+      { id: "avocado", name: "Avocado", price: 150, color: "#88a661", photo: "assets/photos/ingredient-avocado.png", overlayPhoto: "assets/photos/ingredient-avocado-cutout.png" },
+      { id: "tomato", name: "Tomato", price: 50, color: "#d46e56", photo: "assets/photos/ingredient-tomato.png", overlayPhoto: "assets/photos/ingredient-tomato-cutout.png" },
+      { id: "cucumber", name: "Cucumber", price: 50, color: "#87b69b", photo: "assets/photos/ingredient-cucumber.png", overlayPhoto: "assets/photos/ingredient-cucumber-cutout.png" },
+      { id: "red-onion", name: "Red Onion", price: 40, color: "#b97985", photo: "assets/photos/ingredient-red-onion.png", overlayPhoto: "assets/photos/ingredient-red-onion-cutout.png" },
+      { id: "rocket", name: "Rocket Salad", price: 60, color: "#638653", photo: "assets/photos/ingredient-rocket.png", overlayPhoto: "assets/photos/ingredient-rocket-cutout.png" }
     ]
   },
   {
     name: "Extras",
     items: [
-      { id: "cheddar", name: "Cheddar Cheese", price: 80, color: "#dfa343" },
-      { id: "mozzarella", name: "Mozzarella", price: 80, color: "#eee5d1" },
-      { id: "jalapenos", name: "Jalapeños", price: 50, color: "#688e5d" },
-      { id: "seeds", name: "Seeds", price: 30, color: "#aa8659" }
+      { id: "cheddar", name: "Cheddar Cheese", price: 80, color: "#dfa343", photo: "assets/photos/ingredient-cheddar.png", overlayPhoto: "assets/photos/ingredient-cheddar-cutout.png" },
+      { id: "mozzarella", name: "Mozzarella", price: 80, color: "#eee5d1", photo: "assets/photos/ingredient-mozzarella.png", overlayPhoto: "assets/photos/ingredient-mozzarella-cutout.png" },
+      { id: "jalapenos", name: "Jalapeños", price: 50, color: "#688e5d", photo: "assets/photos/ingredient-jalapenos.png", overlayPhoto: "assets/photos/ingredient-jalapenos-cutout.png" },
+      { id: "seeds", name: "Seeds", price: 30, color: "#aa8659", photo: "assets/photos/ingredient-seeds.png", overlayPhoto: "assets/photos/ingredient-seeds-cutout.png" }
     ]
   }
 ];
@@ -65,10 +65,13 @@ const state = {
 
 const baseOptions = document.querySelector("#base-options");
 const ingredientGroupsElement = document.querySelector("#ingredient-groups");
-const bagelIllustration = document.querySelector("#bagel-illustration");
-const fillingStack = document.querySelector("#filling-stack");
+const bagelPhotoFrame = document.querySelector("#bagel-photo-frame");
+const bagelPhoto = document.querySelector("#bagel-photo");
+const bagelFillingOverlay = document.querySelector("#bagel-filling-overlay");
+const photoEmpty = document.querySelector("#photo-empty");
 const previewMessage = document.querySelector("#preview-message");
 const stageCaption = document.querySelector("#stage-caption");
+const selectedFillingList = document.querySelector("#selected-filling-list");
 const currentItems = document.querySelector("#current-items");
 const currentTotal = document.querySelector("#current-total");
 const addToBasketButton = document.querySelector("#add-to-basket");
@@ -81,6 +84,11 @@ const bagelCount = document.querySelector("#bagel-count");
 const headerBasketCount = document.querySelector("#header-basket-count");
 const orderOptions = document.querySelector("#order-options");
 const orderMessage = document.querySelector("#order-message");
+const pickupDetails = document.querySelector("#pickup-details");
+const eatInDetails = document.querySelector("#eat-in-details");
+const tableNumberInput = document.querySelector("#table-number");
+const placeOrderButton = document.querySelector("#place-order");
+const orderConfirmation = document.querySelector("#order-confirmation");
 
 const allIngredients = ingredientGroups.flatMap((group) => group.items);
 const money = new Intl.NumberFormat("fr-FR", {
@@ -134,9 +142,17 @@ function renderIngredientChoices() {
         `${ingredient.name}, ${formatPrice(ingredient.price)}${state.ingredientIds.has(ingredient.id) ? ", selected" : ""}`
       );
 
-      const swatch = document.createElement("span");
-      swatch.className = `ingredient-swatch food-${ingredient.id}`;
-      swatch.setAttribute("aria-hidden", "true");
+      let indicator;
+      if (ingredient.photo) {
+        indicator = document.createElement("img");
+        indicator.className = "ingredient-thumbnail";
+        indicator.src = ingredient.photo;
+        indicator.alt = "";
+      } else {
+        indicator = document.createElement("span");
+        indicator.className = `ingredient-swatch food-${ingredient.id}`;
+        indicator.setAttribute("aria-hidden", "true");
+      }
 
       const name = document.createElement("span");
       name.className = "ingredient-option-name";
@@ -146,7 +162,7 @@ function renderIngredientChoices() {
       price.className = "ingredient-option-price";
       price.textContent = formatPrice(ingredient.price);
 
-      option.append(swatch, name, price);
+      option.append(indicator, name, price);
       option.addEventListener("click", () => toggleIngredient(ingredient.id));
       optionList.append(option);
     });
@@ -162,32 +178,74 @@ function renderBaseOptions() {
   });
 }
 
-// Each selected ingredient gets its own food-shaped layer in the bagel illustration.
-function renderBagelIllustration() {
+function renderBagelPhoto() {
   const base = getSelectedBase();
-  bagelIllustration.classList.toggle("is-open", Boolean(base));
-  bagelIllustration.classList.remove("seed-sesame", "seed-poppy", "seed-everything");
-  if (base && base.seedClass) bagelIllustration.classList.add(base.seedClass);
-
-  fillingStack.replaceChildren();
-  getSelectedIngredients().forEach((ingredient) => {
-    const layer = document.createElement("span");
-    layer.className = `filling-layer food-${ingredient.id}`;
-    layer.dataset.ingredientId = ingredient.id;
-    layer.style.setProperty("--filling-color", ingredient.color);
-    layer.setAttribute("title", ingredient.name);
-    fillingStack.append(layer);
-  });
+  const ingredients = getSelectedIngredients();
+  bagelPhotoFrame.hidden = !base;
+  photoEmpty.hidden = Boolean(base);
+  bagelFillingOverlay.hidden = !base;
+  bagelFillingOverlay.replaceChildren();
 
   if (base) {
-    previewMessage.textContent = "Now choose your fillings.";
-    stageCaption.textContent = state.ingredientIds.size
-      ? `${base.name} · ${state.ingredientIds.size} filling${state.ingredientIds.size === 1 ? "" : "s"}`
-      : `${base.name} · ready for fillings`;
+    if (bagelPhoto.getAttribute("src") !== base.photo) bagelPhoto.setAttribute("src", base.photo);
+    bagelPhoto.alt = base.imageAlt;
+    previewMessage.textContent = "Add fillings to the open bagel.";
+    stageCaption.textContent = base.photoCaption || base.name;
   } else {
-    previewMessage.textContent = "Choose a base to get started.";
+    bagelPhoto.removeAttribute("src");
+    bagelPhoto.alt = "";
+    previewMessage.textContent = "Choose a base to see its photo.";
     stageCaption.textContent = "Choose a base to begin";
   }
+
+  if (base) {
+    ingredients.forEach((ingredient, index) => {
+      const overlayPhoto = ingredient.overlayPhoto || ingredient.photo;
+      ["9%", "53%"].forEach((left) => {
+        const layer = overlayPhoto
+          ? document.createElement("img")
+          : document.createElement("span");
+        layer.className = overlayPhoto
+          ? `bagel-filling-layer bagel-filling-photo${ingredient.id === "egg" ? ` bagel-filling-photo--egg${left === "53%" ? " bagel-filling-photo--egg-second" : ""}` : ""}`
+          : `bagel-filling-layer food-${ingredient.id}`;
+        if (overlayPhoto) {
+          layer.src = overlayPhoto;
+          layer.alt = "";
+        } else {
+          layer.style.setProperty("--filling-color", ingredient.color);
+        }
+        layer.style.left = left;
+        layer.style.zIndex = String(index + 1);
+        bagelFillingOverlay.append(layer);
+      });
+    });
+  }
+
+  selectedFillingList.replaceChildren();
+  if (!ingredients.length) {
+    const empty = document.createElement("li");
+    empty.className = "empty-note";
+    empty.textContent = "No fillings selected.";
+    selectedFillingList.append(empty);
+    return;
+  }
+
+  ingredients.forEach((ingredient) => {
+    const item = document.createElement("li");
+    item.className = "selected-filling-item";
+    if (ingredient.photo) {
+      const photo = document.createElement("img");
+      photo.className = "selected-filling-photo";
+      photo.src = ingredient.photo;
+      photo.alt = "";
+      item.append(photo);
+    }
+
+    const name = document.createElement("span");
+    name.textContent = ingredient.name;
+    item.append(name);
+    selectedFillingList.append(item);
+  });
 }
 
 // Build the live itemised price list, including controls to remove the base or a filling.
@@ -224,7 +282,7 @@ function renderCurrentOrder() {
 
   currentTotal.textContent = formatPrice(getCurrentTotal());
   addToBasketButton.disabled = !base || state.currentBagelAdded;
-  addToBasketButton.setAttribute("aria-label", `Add custom bagel to basket, ${formatPrice(getCurrentTotal())}`);
+  addToBasketButton.setAttribute("aria-label", `Add custom bagel to cart, ${formatPrice(getCurrentTotal())}`);
   buildAnotherButton.hidden = state.basket.length === 0;
 }
 
@@ -250,6 +308,7 @@ function createSummaryLine(name, price, removeLabel, onRemove) {
 }
 
 function renderBasket() {
+  orderConfirmation.textContent = "";
   basketList.replaceChildren();
   const count = state.basket.length;
   const total = state.basket.reduce((sum, item) => sum + item.price, 0);
@@ -257,16 +316,17 @@ function renderBasket() {
   if (!count) {
     const empty = document.createElement("p");
     empty.className = "empty-note";
-    empty.textContent = "Your basket is waiting.";
+    empty.textContent = "Your cart is waiting.";
     basketList.append(empty);
   } else {
     state.basket.forEach((item) => {
       const row = document.createElement("article");
       row.className = "basket-item";
 
+      const itemName = item.displayName || `${item.baseName} ${item.number}`;
       const title = document.createElement("strong");
       title.className = "basket-item-name";
-      title.textContent = `${item.baseName} ${item.number}`;
+      title.textContent = itemName;
 
       const ingredients = document.createElement("span");
       ingredients.className = "basket-item-detail";
@@ -282,13 +342,13 @@ function renderBasket() {
       remove.type = "button";
       remove.className = "remove-line";
       remove.textContent = "×";
-      remove.setAttribute("aria-label", `Remove ${item.baseName} ${item.number} from basket`);
+      remove.setAttribute("aria-label", `Remove ${itemName} from cart`);
       remove.addEventListener("click", () => {
         state.basket = state.basket.filter((basketItem) => basketItem.id !== item.id);
         if (state.basket.length === 0) state.currentBagelAdded = false;
         renderBasket();
         renderCurrentOrder();
-        builderStatus.textContent = `${item.baseName} removed from your basket.`;
+        builderStatus.textContent = `${itemName} removed from your cart.`;
         basketList.focus();
       });
 
@@ -308,7 +368,7 @@ function renderBasket() {
 function renderAll() {
   renderBaseOptions();
   renderIngredientChoices();
-  renderBagelIllustration();
+  renderBagelPhoto();
   renderCurrentOrder();
   renderBasket();
   updateOrderMessage();
@@ -321,19 +381,41 @@ function selectBase(baseId) {
   renderAll();
 }
 
-function startFromSignature(presetId) {
-  const preset = signatureBagels[presetId];
-  if (!Object.prototype.hasOwnProperty.call(signatureBagels, presetId)) {
-    throw new Error(`Unknown signature bagel preset: ${presetId}`);
+function addSignatureToBasket(signatureId, button) {
+  const signature = signatureBagels[signatureId];
+  if (!signature) throw new Error(`Unknown signature bagel: ${signatureId}`);
+
+  const menuRow = button.closest(".menu-row");
+  const nameElement = menuRow && menuRow.querySelector("h3");
+  const statusElement = menuRow && menuRow.querySelector(".menu-add-status");
+  const base = bagelBases.find((item) => item.id === signature.baseId);
+  const price = Number(button.dataset.priceCents);
+  if (!nameElement || !statusElement || !base || !Number.isSafeInteger(price) || price <= 0) {
+    throw new Error(`Menu details are incomplete for signature bagel: ${signatureId}`);
   }
 
-  state.baseId = preset.baseId;
-  state.ingredientIds = new Set(preset.ingredientIds);
-  state.currentBagelAdded = false;
-  builderStatus.textContent = "";
-  renderAll();
-  document.querySelector("#customise").scrollIntoView({ behavior: "smooth", block: "start" });
-  baseOptions.querySelector(`[data-base="${preset.baseId}"]`).focus();
+  const ingredientNames = signature.ingredientIds.map((ingredientId) => {
+    const ingredient = allIngredients.find((item) => item.id === ingredientId);
+    if (!ingredient) throw new Error(`Unknown ingredient in signature bagel: ${ingredientId}`);
+    return ingredient.name;
+  });
+  const name = nameElement.textContent.trim();
+  const number = state.nextItemId;
+
+  state.basket.push({
+    id: number,
+    number,
+    baseName: base.name,
+    displayName: name,
+    ingredientNames,
+    price
+  });
+  state.nextItemId += 1;
+  state.orderType = document.querySelector('input[name="order-type"]:checked').value;
+  statusElement.textContent = `${name} added to your cart. Cart has ${state.basket.length} ${state.basket.length === 1 ? "item" : "items"}.`;
+  renderBasket();
+  renderCurrentOrder();
+  updateOrderMessage();
 }
 
 // Ingredient clicks toggle selection, price, summary rows and the matching food layer together.
@@ -351,13 +433,6 @@ function toggleIngredient(ingredientId) {
   builderStatus.textContent = "";
   renderAll();
 
-  if (!isSelected) {
-    const newLayer = fillingStack.querySelector(`[data-ingredient-id="${ingredientId}"]`);
-    if (newLayer) {
-      newLayer.classList.add("is-placing");
-      window.setTimeout(() => newLayer.classList.remove("is-placing"), 380);
-    }
-  }
   ingredientGroupsElement.querySelector(`[data-ingredient-id="${ingredientId}"]`).focus();
 }
 
@@ -396,14 +471,34 @@ function resetCurrentBagel() {
   firstBaseOption.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-// Collection and eat-in choices only change the on-page guidance; nothing is submitted.
 function updateOrderMessage() {
   const selectedOrderType = document.querySelector('input[name="order-type"]:checked');
   if (selectedOrderType) state.orderType = selectedOrderType.value;
 
-  orderMessage.textContent = state.orderType === "pickup"
-    ? "Ready for collection in approximately 15–20 minutes."
-    : "Please choose an available table when you arrive.";
+  const isPickup = state.orderType === "pickup";
+  pickupDetails.hidden = !isPickup;
+  eatInDetails.hidden = isPickup;
+  placeOrderButton.textContent = isPickup ? "Confirm pickup order" : "Confirm eat-in order";
+  orderMessage.textContent = isPickup
+    ? "Pay at the counter when you collect. Usually ready in 15–20 minutes."
+    : "Enter your table number and we’ll bring your order to you.";
+  orderConfirmation.textContent = "";
+}
+
+function confirmOrder() {
+  if (!state.basket.length) return;
+
+  const total = state.basket.reduce((sum, item) => sum + item.price, 0);
+  if (state.orderType === "pickup") {
+    const payment = document.querySelector('input[name="pickup-payment"]:checked');
+    if (!payment) throw new Error("Choose a payment method for your pickup order.");
+    const paymentLabel = payment.value === "cash" ? "cash" : "card";
+    orderConfirmation.textContent = `Pickup order noted for ${formatPrice(total)}. Pay by ${paymentLabel} at the counter when you collect. This is a demo; no order was sent.`;
+    return;
+  }
+
+  if (!tableNumberInput.reportValidity()) return;
+  orderConfirmation.textContent = `Eat-in order noted for table ${tableNumberInput.value}, total ${formatPrice(total)}. Your order will be brought to your table. This is a demo; no order was sent.`;
 }
 
 baseOptions.addEventListener("click", (event) => {
@@ -412,13 +507,17 @@ baseOptions.addEventListener("click", (event) => {
 });
 
 document.querySelector(".menu-list").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-preset]");
-  if (button) startFromSignature(button.dataset.preset);
+  const button = event.target.closest("[data-signature]");
+  if (button) addSignatureToBasket(button.dataset.signature, button);
 });
 
 addToBasketButton.addEventListener("click", addCurrentBagelToBasket);
 buildAnotherButton.addEventListener("click", resetCurrentBagel);
 orderOptions.addEventListener("change", updateOrderMessage);
+tableNumberInput.addEventListener("input", () => {
+  orderConfirmation.textContent = "";
+});
+placeOrderButton.addEventListener("click", confirmOrder);
 document.querySelector("#copyright-year").textContent = String(new Date().getFullYear());
 
 // The mobile navigation closes after a link is chosen and supports Escape.
