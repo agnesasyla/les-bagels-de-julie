@@ -114,15 +114,16 @@ h1 em, h2 em { color: var(--tomato); font-family: var(--serif); font-weight: 400
 .preview-topline { align-items: center; gap: 10px; }
 .preview-topline h3 { font-size: 13px; }
 .preview-message { min-height: 24px; margin: 11px 0 12px 39px; color: var(--tomato-dark); font-size: 11px; font-weight: 600; }
-.bagel-stage { position: relative; height: 310px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e5ddcf; background: #f0e8dc; }
-.bagel-plate { position: absolute; width: 88%; height: 73%; border: 1px solid #e2d9cb; border-radius: 50%; background: #faf7f0; box-shadow: 0 12px 22px rgba(66, 50, 29, .08); transform: rotate(-5deg); }
+.bagel-stage { position: relative; height: 310px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e5ddcf; background: radial-gradient(ellipse at 50% 48%, #f8f2e8 0 34%, #f0e8dc 76%); }
+.bagel-plate { position: absolute; width: 88%; height: 73%; border: 1px solid #e2d9cb; border-radius: 50%; background: radial-gradient(ellipse, #fffdf8 0 56%, #f8f4ec 57%); box-shadow: 0 12px 22px rgba(66, 50, 29, .1); transform: rotate(-5deg); }
 
-/* Bagel halves separate after a base is chosen; ingredient strips are inserted between them. */
-.bagel-illustration { position: relative; z-index: 1; width: 270px; height: 250px; }
-.bagel-half { position: absolute; left: 17px; width: 236px; height: 124px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, transparent 0 17%, #f6d69d 18% 41%, #e4b46e 48%, #c17a3c 64%, #94552e 75%, transparent 76%); transition: transform .48s cubic-bezier(.2,.8,.2,1); }
-.bagel-bottom { top: 119px; z-index: 1; background: radial-gradient(ellipse at 50% 50%, transparent 0 17%, #f2cf91 18% 42%, #d89c58 51%, #aa6938 70%, #80502e 78%, transparent 79%); }
-.bagel-top { top: 82px; z-index: 4; box-shadow: inset 0 8px 0 rgba(255,255,255,.16), 0 7px 12px rgba(91, 56, 27, .12); }
-.bagel-illustration.is-open .bagel-top { transform: translateY(-65px) rotate(-4deg); }
+/* Shaded crust, a toasted inner rim and a gentle hinge-like lift make the opening read in depth. */
+.bagel-illustration { position: relative; z-index: 1; width: 270px; height: 250px; perspective: 850px; transform-style: preserve-3d; }
+.bagel-half { position: absolute; left: 17px; width: 236px; height: 124px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, transparent 0 13%, #80502f 13.8% 15.5%, #f3d8a5 16.5% 23%, #e7bb78 32%, #d99a57 50%, #c17b41 64%, #92522e 72%, transparent 75%); transform-style: preserve-3d; transition: transform .62s cubic-bezier(.22,.74,.24,1); }
+.bagel-half::after { position: absolute; inset: 9px 10px; border-radius: 50%; background: radial-gradient(ellipse 2px 1.4px at 22% 36%, rgba(104,63,35,.48) 0 70%, transparent 100%), radial-gradient(ellipse 2px 1.3px at 35% 64%, rgba(255,230,182,.8) 0 70%, transparent 100%), radial-gradient(ellipse 1.6px 1.2px at 48% 27%, rgba(112,67,37,.45) 0 70%, transparent 100%), radial-gradient(ellipse 2px 1.4px at 61% 58%, rgba(255,232,189,.75) 0 70%, transparent 100%), radial-gradient(ellipse 1.8px 1.2px at 75% 37%, rgba(103,59,32,.45) 0 70%, transparent 100%), radial-gradient(ellipse 2px 1.4px at 84% 67%, rgba(255,226,176,.8) 0 70%, transparent 100%); -webkit-mask: radial-gradient(ellipse at center, transparent 0 17%, #000 18% 71%, transparent 75%); mask: radial-gradient(ellipse at center, transparent 0 17%, #000 18% 71%, transparent 75%); opacity: .8; pointer-events: none; content: ""; }
+.bagel-bottom { top: 119px; z-index: 1; background: radial-gradient(ellipse at 50% 49%, transparent 0 13%, #83502e 13.8% 15.5%, #e8c990 16.5% 23%, #dca35f 32%, #c17b40 53%, #a36236 67%, #78482b 74%, transparent 77%); box-shadow: 0 10px 12px rgba(82,49,26,.17); }
+.bagel-top { top: 82px; z-index: 4; transform-origin: 50% 82%; box-shadow: inset 0 8px 0 rgba(255,255,255,.2), 0 7px 12px rgba(91,56,27,.16); }
+.bagel-illustration.is-open .bagel-top { transform: translate3d(0,-59px,28px) rotateX(30deg) rotateZ(-3deg); }
 .bagel-illustration.seed-sesame .bagel-seed, .bagel-illustration.seed-poppy .bagel-seed, .bagel-illustration.seed-everything .bagel-seed { display: block; }
 .bagel-illustration.seed-poppy .bagel-seed { background: #493a2d; }
 .bagel-illustration.seed-everything .bagel-seed:nth-child(even) { background: #493a2d; }
@@ -133,12 +134,28 @@ h1 em, h2 em { color: var(--tomato); font-family: var(--serif); font-weight: 400
 .seed-7 { top: 95px; left: 105px; }.seed-8 { top: 80px; left: 63px; transform: rotate(28deg); }
 .seed-9 { top: 58px; left: 38px; }.seed-10 { top: 68px; left: 101px; transform: rotate(-8deg); }
 .seed-11 { top: 63px; left: 143px; }.seed-12 { top: 45px; left: 119px; transform: rotate(35deg); }
-.filling-stack { position: absolute; z-index: 2; top: 151px; left: 50%; width: 174px; min-height: 0; display: flex; flex-direction: column-reverse; align-items: center; gap: 1px; overflow: hidden; transform: translateX(-50%); }
-.filling-layer { width: 100%; height: 4px; flex: 0 0 4px; border-radius: 50%; box-shadow: 0 1px 2px rgba(48, 36, 24, .12); }
-.filling-layer:nth-child(3n) { width: 90%; }
-.filling-layer:nth-child(4n) { width: 95%; }
-.filling-layer.is-placing { animation: place-filling .34s ease-out both; }
-@keyframes place-filling { from { opacity: 0; transform: translateY(-12px) scaleX(.7); } to { opacity: 1; transform: translateY(0) scaleX(1); } }
+.filling-stack { position: absolute; z-index: 2; top: 151px; left: 50%; width: 180px; min-height: 0; display: flex; flex-direction: column-reverse; align-items: center; overflow: visible; transform: translateX(-50%); }
+.filling-layer { position: relative; width: 100%; height: 13px; flex: 0 0 13px; margin-top: -7px; border-radius: 50%; background: var(--filling-color, #e5cda9); box-shadow: 0 2px 3px rgba(48,36,24,.17), inset 0 1px 1px rgba(255,255,255,.45); }
+.filling-layer:nth-child(odd) { width: 94%; }
+.filling-layer.is-placing { z-index: 1; animation: place-filling .42s cubic-bezier(.18,.7,.25,1) both; }
+@keyframes place-filling { from { opacity: 0; transform: translateY(-22px) scale(.84); } 70% { opacity: 1; transform: translateY(2px) scale(1.02); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.food-cream-cheese { background: radial-gradient(ellipse at 22% 55%, #fff9ed 0 23%, transparent 25%), linear-gradient(180deg, #fff9ec, #e8dcc7); clip-path: polygon(2% 38%, 9% 17%, 23% 25%, 35% 9%, 50% 22%, 66% 8%, 79% 23%, 96% 18%, 100% 62%, 87% 81%, 71% 71%, 55% 93%, 39% 76%, 21% 91%, 9% 71%); }
+.food-herb-cream-cheese { background: radial-gradient(circle at 24% 40%, #61784d 0 1px, transparent 1.4px), radial-gradient(circle at 67% 66%, #657b4e 0 1.2px, transparent 1.6px), radial-gradient(circle at 83% 34%, #718957 0 1px, transparent 1.4px), linear-gradient(180deg, #d6dabc, #a9b487); clip-path: polygon(2% 38%, 9% 17%, 23% 25%, 35% 9%, 50% 22%, 66% 8%, 79% 23%, 96% 18%, 100% 62%, 87% 81%, 71% 71%, 55% 93%, 39% 76%, 21% 91%, 9% 71%); }
+.food-hummus { background: radial-gradient(ellipse at 50% 25%, rgba(255,245,218,.75), transparent 60%), linear-gradient(180deg, #d9b477, #ad7b45); clip-path: polygon(3% 43%, 15% 17%, 32% 26%, 47% 9%, 66% 20%, 84% 12%, 98% 42%, 93% 73%, 73% 86%, 55% 71%, 37% 95%, 17% 76%); }
+.food-butter { background: linear-gradient(180deg, #fff0a7, #e9c85d 70%, #d9af49); clip-path: polygon(4% 31%, 23% 16%, 44% 24%, 63% 11%, 91% 21%, 98% 68%, 77% 85%, 52% 72%, 29% 92%, 8% 69%); }
+.food-smoked-salmon { background: repeating-linear-gradient(165deg, #f8baa0 0 3px, #d96f5e 3px 5px, #f1a08a 5px 8px); clip-path: polygon(3% 38%, 10% 12%, 28% 22%, 41% 5%, 56% 20%, 75% 8%, 96% 24%, 99% 61%, 87% 88%, 69% 74%, 52% 97%, 35% 77%, 17% 91%, 5% 69%); }
+.food-grilled-chicken { background: repeating-linear-gradient(170deg, #e1b581 0 3px, #ae7146 3px 5px, #d4a36d 5px 8px); clip-path: polygon(2% 33%, 20% 14%, 39% 26%, 54% 7%, 73% 20%, 94% 16%, 98% 67%, 79% 87%, 59% 71%, 42% 93%, 21% 76%, 5% 72%); }
+.food-turkey { background: repeating-linear-gradient(180deg, #edceb2 0 3px, #c99c78 3px 4px, #e7c4a4 4px 8px); clip-path: polygon(3% 25%, 18% 13%, 38% 20%, 54% 8%, 73% 20%, 96% 13%, 98% 73%, 76% 88%, 58% 76%, 39% 94%, 21% 77%, 4% 72%); }
+.food-egg { background: radial-gradient(circle at 49% 50%, #f4c656 0 13%, #fff1c9 15% 29%, transparent 32%), radial-gradient(ellipse at 50% 50%, #fffdf1 0 54%, #e8dcc3 64%, transparent 68%); }
+.food-avocado { background: radial-gradient(circle at 20% 50%, #d6d99b 0 2px, #719653 2.8px 6px, transparent 6.5px), radial-gradient(circle at 50% 50%, #d6d99b 0 2px, #719653 2.8px 6px, transparent 6.5px), radial-gradient(circle at 80% 50%, #d6d99b 0 2px, #719653 2.8px 6px, transparent 6.5px); }
+.food-tomato { background: radial-gradient(circle at 17% 50%, #f5c48e 0 1px, #cd5445 1.8px 5px, transparent 5.5px), radial-gradient(circle at 39% 50%, #f5c48e 0 1px, #d35c49 1.8px 5px, transparent 5.5px), radial-gradient(circle at 61% 50%, #f5c48e 0 1px, #cd5445 1.8px 5px, transparent 5.5px), radial-gradient(circle at 83% 50%, #f5c48e 0 1px, #d35c49 1.8px 5px, transparent 5.5px); }
+.food-cucumber { background: radial-gradient(circle at 17% 50%, #f4e7bd 0 1px, #a6bd83 1.5px 4px, #5c8655 4.5px 6px, transparent 6.5px), radial-gradient(circle at 39% 50%, #f4e7bd 0 1px, #a6bd83 1.5px 4px, #5c8655 4.5px 6px, transparent 6.5px), radial-gradient(circle at 61% 50%, #f4e7bd 0 1px, #a6bd83 1.5px 4px, #5c8655 4.5px 6px, transparent 6.5px), radial-gradient(circle at 83% 50%, #f4e7bd 0 1px, #a6bd83 1.5px 4px, #5c8655 4.5px 6px, transparent 6.5px); }
+.food-red-onion { background: radial-gradient(circle at 17% 50%, transparent 0 2px, #aa6673 2.5px 4px, #ead1cd 4.5px 5px, transparent 5.5px), radial-gradient(circle at 39% 50%, transparent 0 2px, #aa6673 2.5px 4px, #ead1cd 4.5px 5px, transparent 5.5px), radial-gradient(circle at 61% 50%, transparent 0 2px, #aa6673 2.5px 4px, #ead1cd 4.5px 5px, transparent 5.5px), radial-gradient(circle at 83% 50%, transparent 0 2px, #aa6673 2.5px 4px, #ead1cd 4.5px 5px, transparent 5.5px); }
+.food-rocket { background: linear-gradient(90deg, transparent 48%, #d7ddbb 49% 51%, transparent 52%), linear-gradient(180deg, #7a9759, #42653d); clip-path: polygon(2% 53%, 17% 34%, 28% 41%, 35% 8%, 48% 38%, 63% 17%, 68% 47%, 91% 30%, 78% 63%, 99% 72%, 72% 79%, 61% 98%, 47% 73%, 25% 91%, 31% 68%); }
+.food-cheddar { background: linear-gradient(180deg, #f5c56b, #d98d2f 75%, #c77729); clip-path: polygon(2% 28%, 14% 14%, 32% 25%, 51% 9%, 69% 23%, 90% 12%, 97% 67%, 79% 85%, 57% 72%, 37% 94%, 17% 76%, 4% 68%); }
+.food-mozzarella { background: linear-gradient(180deg, #fffdf1, #e8e1cf); clip-path: polygon(2% 37%, 15% 15%, 32% 23%, 47% 9%, 66% 22%, 84% 13%, 98% 39%, 90% 75%, 71% 84%, 53% 70%, 33% 92%, 17% 76%, 5% 65%); }
+.food-jalapenos { background: radial-gradient(circle at 17% 50%, transparent 0 1.7px, #5b824c 2.2px 4.5px, #a6bd70 5px 5.8px, transparent 6.3px), radial-gradient(circle at 39% 50%, transparent 0 1.7px, #5b824c 2.2px 4.5px, #a6bd70 5px 5.8px, transparent 6.3px), radial-gradient(circle at 61% 50%, transparent 0 1.7px, #5b824c 2.2px 4.5px, #a6bd70 5px 5.8px, transparent 6.3px), radial-gradient(circle at 83% 50%, transparent 0 1.7px, #5b824c 2.2px 4.5px, #a6bd70 5px 5.8px, transparent 6.3px); }
+.food-seeds { background: radial-gradient(ellipse 3px 1.4px at 10% 52%, #543d2b 0 70%, transparent 100%), radial-gradient(ellipse 3px 1.4px at 22% 38%, #e6d3ad 0 70%, transparent 100%), radial-gradient(ellipse 3px 1.4px at 34% 64%, #543d2b 0 70%, transparent 100%), radial-gradient(ellipse 3px 1.4px at 47% 42%, #e6d3ad 0 70%, transparent 100%), radial-gradient(ellipse 3px 1.4px at 61% 60%, #543d2b 0 70%, transparent 100%), radial-gradient(ellipse 3px 1.4px at 75% 39%, #e6d3ad 0 70%, transparent 100%), radial-gradient(ellipse 3px 1.4px at 89% 58%, #543d2b 0 70%, transparent 100%); }
 .stage-caption { position: absolute; z-index: 5; bottom: 10px; margin: 0; color: var(--muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 .preview-hint { margin: 11px 0 0; line-height: 1.5; }
 
@@ -148,11 +165,12 @@ h1 em, h2 em { color: var(--tomato); font-family: var(--serif); font-weight: 400
 .ingredient-group { min-width: 0; margin: 0; padding: 0; border: 0; }
 .ingredient-group legend { width: 100%; margin-bottom: 6px; padding: 0; color: var(--ink); font-size: 11px; font-weight: 700; }
 .ingredient-options { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-.ingredient-option { min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 6px 8px; border: 1px solid transparent; border-bottom-color: var(--line); background: transparent; color: #55534c; font-size: 11px; text-align: left; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.ingredient-option { min-height: 42px; display: flex; align-items: center; justify-content: flex-start; gap: 7px; padding: 6px 8px; border: 1px solid transparent; border-bottom-color: var(--line); background: transparent; color: #55534c; font-size: 11px; text-align: left; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
 .ingredient-option:hover { border-color: #d9cdb9; background: #f8f2e8; }
 .ingredient-option[aria-pressed="true"] { border-color: #c98b70; background: #f9eee8; color: var(--ink); }
-.ingredient-option-name { min-width: 0; }
-.ingredient-option-price { flex: 0 0 auto; color: var(--muted); font-size: 10px; }
+.ingredient-swatch { width: 22px; height: 22px; flex: 0 0 22px; border: 1px solid rgba(89,67,43,.12); border-radius: 50%; background-color: var(--filling-color, #e5cda9); box-shadow: inset 0 1px 2px rgba(255,255,255,.45), 0 1px 2px rgba(50,38,25,.08); }
+.ingredient-option-name { min-width: 0; line-height: 1.2; }
+.ingredient-option-price { flex: 0 0 auto; margin-left: auto; color: var(--muted); font-size: 10px; }
 .ingredient-option[aria-pressed="true"] .ingredient-option-price { color: var(--tomato-dark); }
 
 /* The order card stays in view while the longer ingredient list scrolls. */

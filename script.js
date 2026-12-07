@@ -127,6 +127,10 @@ function renderIngredientChoices() {
         `${ingredient.name}, ${formatPrice(ingredient.price)}${state.ingredientIds.has(ingredient.id) ? ", selected" : ""}`
       );
 
+      const swatch = document.createElement("span");
+      swatch.className = `ingredient-swatch food-${ingredient.id}`;
+      swatch.setAttribute("aria-hidden", "true");
+
       const name = document.createElement("span");
       name.className = "ingredient-option-name";
       name.textContent = ingredient.name;
@@ -135,7 +139,7 @@ function renderIngredientChoices() {
       price.className = "ingredient-option-price";
       price.textContent = formatPrice(ingredient.price);
 
-      option.append(name, price);
+      option.append(swatch, name, price);
       option.addEventListener("click", () => toggleIngredient(ingredient.id));
       optionList.append(option);
     });
@@ -161,8 +165,9 @@ function renderBagelIllustration() {
   fillingStack.replaceChildren();
   getSelectedIngredients().forEach((ingredient) => {
     const layer = document.createElement("span");
-    layer.className = "filling-layer";
-    layer.style.backgroundColor = ingredient.color;
+    layer.className = `filling-layer food-${ingredient.id}`;
+    layer.dataset.ingredientId = ingredient.id;
+    layer.style.setProperty("--filling-color", ingredient.color);
     layer.setAttribute("title", ingredient.name);
     fillingStack.append(layer);
   });
@@ -325,7 +330,7 @@ function toggleIngredient(ingredientId) {
   renderAll();
 
   if (!isSelected) {
-    const newLayer = fillingStack.lastElementChild;
+    const newLayer = fillingStack.querySelector(`[data-ingredient-id="${ingredientId}"]`);
     if (newLayer) {
       newLayer.classList.add("is-placing");
       window.setTimeout(() => newLayer.classList.remove("is-placing"), 380);
