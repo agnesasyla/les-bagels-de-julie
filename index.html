@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=15">
+  <script src="script.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,8 +31,8 @@
         <a href="#story">Our story</a>
         <a href="#visit">Visit us</a>
       </nav>
-      <a class="header-basket" href="#basket" aria-label="Go to your basket">
-        Basket <span id="header-basket-count">0</span>
+      <a class="header-basket" href="#basket" aria-label="Go to your cart">
+        Cart <span id="header-basket-count">0</span>
       </a>
     </div>
   </header>
@@ -50,22 +50,10 @@
           </div>
           <p class="hero-note">Made fresh each morning · Eat in or collect</p>
         </div>
-        <figure class="hero-visual" role="img" aria-label="Illustration of a freshly filled sesame bagel with cream cheese, tomato and rocket">
-          <div class="hero-sun" aria-hidden="true"></div>
-          <div class="hero-plate" aria-hidden="true"></div>
-          <div class="hero-bagel" aria-hidden="true">
-            <div class="hero-bagel-bottom"></div>
-            <div class="hero-filling hero-filling-one"></div>
-            <div class="hero-filling hero-filling-two"></div>
-            <div class="hero-bagel-top">
-              <i class="hero-seed seed-a"></i><i class="hero-seed seed-b"></i>
-              <i class="hero-seed seed-c"></i><i class="hero-seed seed-d"></i>
-              <i class="hero-seed seed-e"></i><i class="hero-seed seed-f"></i>
-              <i class="hero-seed seed-g"></i><i class="hero-seed seed-h"></i>
-            </div>
-          </div>
-          <span class="hero-stamp" aria-hidden="true">Fait<br>du jour</span>
-          <figcaption>Illustrated fresh from the oven</figcaption>
+        <figure class="hero-visual">
+          <img class="hero-artwork" src="assets/photos/hero-bagel.png" alt="Sesame bagel sandwich with smoked salmon, cucumber, red onion and fresh herbs on a plate">
+          <span class="hero-stamp" aria-hidden="true">Offer<br>of the day</span>
+          <figcaption>Le Nordique · made fresh to order</figcaption>
         </figure>
       </div>
       <div class="hero-edge-note" aria-hidden="true">GJILAN · EST. 2024</div>
@@ -91,24 +79,24 @@
         </div>
         <div class="base-options" id="base-options" role="group" aria-label="Choose a bagel base">
           <button class="base-option" type="button" data-base="plain" aria-pressed="false">
-            <span class="mini-bagel mini-plain" aria-hidden="true"></span>
+            <img class="base-image" src="assets/photos/base-plain.png" alt="Plain bagel shown close-up">
             <span class="base-option-copy"><strong>Plain</strong><small>€2.00</small></span>
           </button>
           <button class="base-option" type="button" data-base="sesame" aria-pressed="false">
-            <span class="mini-bagel mini-sesame" aria-hidden="true"></span>
+            <img class="base-image" src="assets/photos/base-sesame.png" alt="Sesame bagel topped with toasted sesame seeds">
             <span class="base-option-copy"><strong>Sesame</strong><small>€2.30</small></span>
           </button>
           <button class="base-option" type="button" data-base="poppy" aria-pressed="false">
-            <span class="mini-bagel mini-poppy" aria-hidden="true"></span>
+            <img class="base-image" src="assets/photos/base-poppy.png" alt="Bagel topped with poppy seeds">
             <span class="base-option-copy"><strong>Poppy Seed</strong><small>€2.30</small></span>
           </button>
           <button class="base-option" type="button" data-base="whole-wheat" aria-pressed="false">
-            <span class="mini-bagel mini-wheat" aria-hidden="true"></span>
+            <img class="base-image" src="assets/photos/base-whole-wheat.png" alt="Whole wheat bagel">
             <span class="base-option-copy"><strong>Whole Wheat</strong><small>€2.50</small></span>
           </button>
-          <button class="base-option" type="button" data-base="everything" aria-pressed="false">
-            <span class="mini-bagel mini-everything" aria-hidden="true"></span>
-            <span class="base-option-copy"><strong>Everything</strong><small>€2.70</small></span>
+          <button class="base-option" type="button" data-base="rainbow" aria-pressed="false">
+            <img class="base-image" src="assets/photos/base-rainbow.png" alt="Rainbow bagel with a brightly coloured crust">
+            <span class="base-option-copy"><strong>Rainbow</strong><small>€2.90</small></span>
           </button>
         </div>
 
@@ -118,24 +106,22 @@
               <span class="step-number">02</span>
               <h3 id="preview-title">Your bagel, taking shape</h3>
             </div>
-            <p class="preview-message" id="preview-message" aria-live="polite">Choose a base to get started.</p>
+            <p class="preview-message" id="preview-message" aria-live="polite">Choose a base to see its photo.</p>
             <div class="bagel-stage">
-              <div class="bagel-plate" aria-hidden="true"></div>
-              <div class="bagel-illustration" id="bagel-illustration" aria-hidden="true">
-                <div class="bagel-half bagel-bottom"></div>
-                <div class="filling-stack" id="filling-stack"></div>
-                <div class="bagel-half bagel-top">
-                  <i class="bagel-seed seed-1"></i><i class="bagel-seed seed-2"></i>
-                  <i class="bagel-seed seed-3"></i><i class="bagel-seed seed-4"></i>
-                  <i class="bagel-seed seed-5"></i><i class="bagel-seed seed-6"></i>
-                  <i class="bagel-seed seed-7"></i><i class="bagel-seed seed-8"></i>
-                  <i class="bagel-seed seed-9"></i><i class="bagel-seed seed-10"></i>
-                  <i class="bagel-seed seed-11"></i><i class="bagel-seed seed-12"></i>
-                </div>
+              <div class="bagel-photo-frame" id="bagel-photo-frame" hidden>
+                <img class="bagel-photo" id="bagel-photo" alt="">
+                <div class="bagel-filling-overlay" id="bagel-filling-overlay" aria-hidden="true"></div>
               </div>
+              <p class="photo-empty" id="photo-empty">Choose a bagel to see its photo.</p>
               <p class="stage-caption" id="stage-caption">Choose a base to begin</p>
             </div>
-            <p class="preview-hint">The illustration updates as you add or remove a filling.</p>
+            <div class="selected-fillings">
+              <p class="selected-fillings-label">Selected fillings</p>
+              <ul class="selected-filling-list" id="selected-filling-list" aria-live="polite">
+                <li class="empty-note">No fillings selected.</li>
+              </ul>
+            </div>
+            <p class="preview-hint">Selected fillings are placed on the open bagel photo. Prices remain in the order summary.</p>
           </section>
 
           <section class="ingredient-panel" aria-labelledby="ingredient-title">
@@ -166,21 +152,21 @@
                 <span>Bagel total</span>
                 <strong id="current-total">€0.00</strong>
               </div>
-              <button class="button button-dark add-button" id="add-to-basket" type="button" disabled>Add to basket <span aria-hidden="true">→</span></button>
+              <button class="button button-dark add-button" id="add-to-basket" type="button" disabled>Add to cart <span aria-hidden="true">→</span></button>
               <p class="builder-status" id="builder-status" role="status" aria-live="polite" tabindex="-1"></p>
               <button class="text-button build-another" id="build-another" type="button" hidden>Build another bagel <span aria-hidden="true">↻</span></button>
             </div>
 
             <div class="basket-order">
               <div class="basket-subheading">
-                <h4>In your basket</h4>
+                <h4>In your cart</h4>
                 <span id="basket-item-count">0 items</span>
               </div>
               <div class="basket-list" id="basket-list" tabindex="-1">
-                <p class="empty-note">Your basket is waiting.</p>
+                <p class="empty-note">Your cart is waiting.</p>
               </div>
               <div class="summary-total basket-total">
-                <span>Basket total</span>
+                <span>Cart total</span>
                 <strong id="basket-total">€0.00</strong>
               </div>
             </div>
@@ -195,8 +181,26 @@
                 <input type="radio" name="order-type" value="eat-in">
                 <span>Eat in the restaurant</span>
               </label>
-              <p class="order-message" id="order-message" aria-live="polite">Ready for collection in approximately 15–20 minutes.</p>
-              <p class="demo-note">Ordering is a front-end demonstration; no order is sent.</p>
+              <div id="pickup-details">
+                <p class="payment-label">Payment at collection</p>
+                <label class="order-choice">
+                  <input type="radio" name="pickup-payment" value="cash" checked>
+                  <span>Cash at the counter</span>
+                </label>
+                <label class="order-choice">
+                  <input type="radio" name="pickup-payment" value="card">
+                  <span>Card at the counter</span>
+                </label>
+              </div>
+              <div id="eat-in-details" hidden>
+                <label class="table-number-label" for="table-number">Your table number</label>
+                <input id="table-number" type="number" min="1" max="99" step="1" placeholder="For example, 4" required>
+                <p class="table-number-help">You’ll find the number on your table.</p>
+              </div>
+              <p class="order-message" id="order-message" aria-live="polite">Pay at the counter when you collect. Usually ready in 15–20 minutes.</p>
+              <button class="button button-dark place-order" id="place-order" type="button">Confirm pickup order</button>
+              <p class="order-confirmation" id="order-confirmation" role="status" aria-live="polite"></p>
+              <p class="demo-note">Demo only: no payment is taken and no order is sent.</p>
             </fieldset>
           </aside>
         </div>
@@ -215,37 +219,45 @@
         <div class="menu-list">
           <article class="menu-row">
             <span class="menu-number">01</span>
+            <img class="menu-image" src="assets/photos/menu-classic.png" alt="Plain bagel sandwich filled with cream cheese, cucumber and dill" width="560" height="560" loading="lazy">
             <div>
               <h3>Julie’s Classic</h3>
               <p>Plain bagel, whipped cream cheese, cucumber, dill and cracked pepper.</p>
-              <button class="menu-customise" type="button" data-preset="classic">Customize this bagel <span aria-hidden="true">→</span></button>
+              <button class="menu-add" type="button" data-signature="classic" data-price-cents="680" aria-label="Add Julie’s Classic to cart">Add to cart <span aria-hidden="true">→</span></button>
+              <span class="menu-add-status" role="status" aria-live="polite"></span>
             </div>
             <span class="menu-price">€6.80</span>
           </article>
           <article class="menu-row">
             <span class="menu-number">02</span>
+            <img class="menu-image" src="assets/photos/menu-nordique.png" alt="Sesame bagel sandwich filled with herb cream cheese, smoked salmon, red onion and rocket" width="560" height="560" loading="lazy">
             <div>
               <h3>Le Nordique</h3>
               <p>Sesame bagel, smoked salmon, herb cream cheese, red onion and rocket.</p>
-              <button class="menu-customise" type="button" data-preset="nordique">Customize this bagel <span aria-hidden="true">→</span></button>
+              <button class="menu-add" type="button" data-signature="nordique" data-price-cents="850" aria-label="Add Le Nordique to cart">Add to cart <span aria-hidden="true">→</span></button>
+              <span class="menu-add-status" role="status" aria-live="polite"></span>
             </div>
             <span class="menu-price">€8.50</span>
           </article>
           <article class="menu-row">
             <span class="menu-number">03</span>
+            <img class="menu-image" src="assets/photos/menu-avocat.png" alt="Whole wheat bagel sandwich layered with avocado, tomato and sliced white cheese" width="560" height="560" loading="lazy">
             <div>
               <h3>L’Avocat</h3>
               <p>Whole wheat bagel, avocado, tomato, mozzarella and a little lemon.</p>
-              <button class="menu-customise" type="button" data-preset="avocat">Customize this bagel <span aria-hidden="true">→</span></button>
+              <button class="menu-add" type="button" data-signature="avocat" data-price-cents="720" aria-label="Add L’Avocat to cart">Add to cart <span aria-hidden="true">→</span></button>
+              <span class="menu-add-status" role="status" aria-live="polite"></span>
             </div>
             <span class="menu-price">€7.20</span>
           </article>
           <article class="menu-row">
             <span class="menu-number">04</span>
+            <img class="menu-image" src="assets/photos/menu-poulet.png" alt="Rainbow bagel sandwich with grilled chicken, cheddar, tomato and Dijon sauce" width="560" height="560" loading="lazy">
             <div>
               <h3>Le Poulet Dijon</h3>
-              <p>Everything bagel, grilled chicken, cheddar, tomato and a light Dijon spread.</p>
-              <button class="menu-customise" type="button" data-preset="poulet">Customize this bagel <span aria-hidden="true">→</span></button>
+              <p>Rainbow bagel, grilled chicken, cheddar, tomato and a light Dijon spread.</p>
+              <button class="menu-add" type="button" data-signature="poulet" data-price-cents="790" aria-label="Add Le Poulet Dijon to cart">Add to cart <span aria-hidden="true">→</span></button>
+              <span class="menu-add-status" role="status" aria-live="polite"></span>
             </div>
             <span class="menu-price">€7.90</span>
           </article>
@@ -292,23 +304,23 @@
           <h2>Fresh from the oven,<br><em>just around the corner.</em></h2>
           <p class="visit-intro">A few tables inside, a counter for collection and something warm waiting in the oven.</p>
           <dl class="visit-details">
-            <div><dt>Address</dt><dd>Rruga e Prishtinës 18, Gjilan, Kosovo</dd></div>
+            <div><dt>Address</dt><dd>Near Teatri i Qytetit, Gjilan, Kosovo</dd></div>
             <div><dt>Opening hours</dt><dd>Monday–Saturday, 08:00–18:00<br>Sunday, 08:00–14:00</dd></div>
             <div><dt>Call</dt><dd><a href="tel:+38344260708">+383 44 260 708</a></dd></div>
-            <div><dt>Email</dt><dd><a href="mailto:bonjour@lesbagelsdejulie.example">bonjour@lesbagelsdejulie.example</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:bonjour@lesbagelsdejulie.com">bonjour@lesbagelsdejulie.com</a></dd></div>
           </dl>
         </div>
         <div class="visit-visual">
-          <div class="map-placeholder" role="img" aria-label="Map placeholder showing Les Bagels de Julie near the centre of Gjilan, Kosovo">
+          <a class="map-placeholder" href="https://www.google.com/maps/search/?api=1&amp;query=Teatri%20i%20Qytetit%2C%20Gjilan%2C%20Kosovo" target="_blank" rel="noopener noreferrer" aria-label="Open Teatri i Qytetit in Gjilan on Google Maps">
             <span class="map-road road-one" aria-hidden="true"></span>
             <span class="map-road road-two" aria-hidden="true"></span>
             <span class="map-road road-three" aria-hidden="true"></span>
             <span class="map-block block-one" aria-hidden="true"></span>
             <span class="map-block block-two" aria-hidden="true"></span>
             <span class="map-pin" aria-hidden="true"></span>
-            <span class="map-caption"><strong>Les Bagels de Julie</strong><small>Gjilan · Map placeholder</small></span>
-          </div>
-          <p class="map-note">Illustrative location only. No live map or ordering service is connected.</p>
+            <span class="map-caption"><strong>Les Bagels de Julie</strong><small>Near Teatri i Qytetit · Gjilan</small></span>
+          </a>
+          <p class="map-note">Illustrative map · <a href="https://www.google.com/maps/search/?api=1&amp;query=Teatri%20i%20Qytetit%2C%20Gjilan%2C%20Kosovo" target="_blank" rel="noopener noreferrer">Open Teatri i Qytetit in Google Maps ↗</a></p>
         </div>
       </div>
     </section>
