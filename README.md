@@ -2,7 +2,7 @@
 
 ## Project purpose
 
-Les Bagels de Julie is a fictional neighbourhood bagel restaurant in Gjilan, Kosovo. This university project presents the restaurant and demonstrates a browser-based custom bagel order journey for collection or eating in.
+Les Bagels de Julie is a neighbourhood bagel restaurant in Gjilan, Kosovo. This university project presents the restaurant and demonstrates a browser-based custom bagel order journey for collection or eating in.
 
 ## Main features
 
